@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌺 沖縄旅行クイズ道場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://pecpec37-gift.github.io/portal/stamp.js"></script>
+<style>
+:root{
+  --bg:#010e18;--bg2:#021525;--surface:#041e2e;--surface2:#063044;
+  --border:rgba(20,184,166,0.2);
+  --teal:#0d9488;--teal2:#14b8a6;--teal3:#5eead4;
+  --sky:#0284c7;--sky2:#38bdf8;
+  --amber:#d97706;--amber2:#f59e0b;--amber3:#fde68a;
+  --coral:#f97316;--pink:#ec4899;
+  --green:#10b981;--red:#ef4444;
+  --text:#f0fdfa;--text2:rgba(240,253,250,0.7);--text3:rgba(240,253,250,0.38);
+  --radius:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 10% 10%,rgba(13,148,136,0.12) 0%,transparent 50%),radial-gradient(ellipse at 90% 90%,rgba(2,132,199,0.1) 0%,transparent 50%);pointer-events:none;z-index:0;}
+.screen{display:none;position:relative;z-index:1;}.screen.active{display:block;}
+#screen-top{min-height:100vh;}
+.top-hero{background:linear-gradient(160deg,#021e30 0%,#010e18 55%,#000a10 100%);padding:52px 24px 44px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.top-hero::before{content:'🌺';position:absolute;right:-10px;bottom:-20px;font-size:200px;opacity:0.04;pointer-events:none;}
+.top-hero::after{content:'🌊';position:absolute;left:10px;top:10px;font-size:120px;opacity:0.04;pointer-events:none;}
+.top-eyebrow{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.22em;color:var(--teal2);text-transform:uppercase;margin-bottom:12px;}
+.top-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:clamp(32px,7vw,60px);line-height:1.1;color:var(--text);margin-bottom:8px;}
+.top-title span{color:var(--teal3);}
+.top-sub{font-size:13px;color:var(--text2);letter-spacing:0.06em;margin-bottom:28px;}
+.top-rule{display:inline-block;background:rgba(13,148,136,0.08);border:1px solid rgba(13,148,136,0.22);border-radius:6px;padding:14px 20px;text-align:left;font-size:12px;line-height:2;color:var(--text2);}
+.top-rule strong{color:var(--teal3);}
+.genres-wrap{max-width:920px;margin:0 auto;padding:32px 20px 20px;}
+.genres-label{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.genres-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.genres-hint{font-size:12px;color:var(--amber3);background:rgba(217,119,6,0.08);border:1px solid rgba(217,119,6,0.2);border-radius:4px;padding:8px 14px;margin-bottom:20px;text-align:center;letter-spacing:0.04em;}
+.genres-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:24px;}
+.genre-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px;cursor:pointer;transition:transform 0.12s,box-shadow 0.12s,border-color 0.12s;position:relative;overflow:hidden;}
+.genre-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,148,136,0.08),transparent);opacity:0;transition:opacity 0.15s;}
+.genre-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.5),0 0 20px rgba(13,148,136,0.1);border-color:rgba(20,184,166,0.5);}
+.genre-card:hover::before{opacity:1;}
+.genre-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:6px 6px 0 0;}
+.genre-icon{font-size:30px;line-height:1;margin-bottom:8px;display:block;}
+.genre-name{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:16px;margin-bottom:4px;color:var(--text);}
+.genre-desc{font-size:11px;color:var(--text3);margin-bottom:4px;line-height:1.6;}
+.genre-count{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:0.1em;}
+.genre-start{position:absolute;top:14px;right:14px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--teal2);opacity:0;transition:opacity 0.15s;}
+.genre-card:hover .genre-start{opacity:1;}
+.ranking-btn-wrap{text-align:center;padding:8px 0 36px;}
+.ranking-btn{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:0.12em;padding:10px 24px;background:none;border:1px solid var(--border);color:var(--text3);border-radius:3px;cursor:pointer;transition:all 0.15s;}
+.ranking-btn:hover{border-color:var(--amber3);color:var(--amber3);}
+#screen-intro{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;}
+#screen-intro.active{display:flex;}
+.intro-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:32px 28px;width:100%;max-width:420px;text-align:center;}
+.intro-icon{font-size:52px;margin-bottom:10px;display:block;}
+.intro-name{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:24px;margin-bottom:4px;color:var(--teal3);}
+.intro-desc{font-size:12px;color:var(--text3);margin-bottom:20px;line-height:1.7;}
+.intro-rule{font-size:12px;line-height:1.9;color:var(--text2);text-align:left;background:rgba(13,148,136,0.07);border-radius:6px;padding:12px 14px;margin-bottom:20px;}
+.intro-rule strong{color:var(--teal3);}
+.name-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:6px;text-align:left;}
+.name-input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text);font-family:'Noto Sans JP',sans-serif;font-size:14px;margin-bottom:16px;outline:none;transition:border-color 0.15s;}
+.name-input:focus{border-color:var(--teal2);}
+.name-input::placeholder{color:var(--text3);}
+.start-btn{width:100%;padding:14px;background:var(--teal);color:#fff;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:16px;border:none;border-radius:6px;cursor:pointer;transition:background 0.15s,transform 0.1s;letter-spacing:0.04em;}
+.start-btn:hover{background:var(--teal2);}
+.start-btn:active{transform:scale(0.98);}
+.back-link{margin-top:14px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);cursor:pointer;transition:color 0.15s;background:none;border:none;}
+.back-link:hover{color:var(--text);}
+#screen-quiz{min-height:100vh;}
+.quiz-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10;}
+.quiz-progress{flex:1;height:3px;background:rgba(13,148,136,0.15);border-radius:2px;overflow:hidden;min-width:60px;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--sky2));border-radius:2px;transition:width 0.3s;}
+.quiz-qnum{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);white-space:nowrap;letter-spacing:0.08em;}
+.quiz-score{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--teal3);white-space:nowrap;}
+.quiz-timer-wrap{display:flex;align-items:center;gap:5px;}
+.quiz-timer{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:22px;color:var(--teal3);min-width:40px;text-align:right;transition:color 0.3s;}
+.quiz-timer.danger{color:#ef4444;animation:pulse 0.5s infinite alternate;}
+@keyframes pulse{from{opacity:1;}to{opacity:0.5;}}
+.quiz-timer-label{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;}
+.quiz-body{max-width:640px;margin:0 auto;padding:28px 20px 40px;}
+.quiz-type-badge{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.16em;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:14px;text-transform:uppercase;}
+.quiz-type-badge.type-4{background:rgba(13,148,136,0.15);color:var(--teal2);}
+.quiz-type-badge.type-ox{background:rgba(16,185,129,0.12);color:#34d399;}
+.quiz-q{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:clamp(16px,4vw,20px);line-height:1.65;margin-bottom:22px;color:var(--text);}
+.choices{display:flex;flex-direction:column;gap:10px;}
+.choice-btn{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;text-align:left;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:var(--text);cursor:pointer;transition:all 0.12s;display:flex;align-items:center;gap:12px;}
+.choice-btn:hover:not(:disabled){background:var(--surface2);border-color:rgba(20,184,166,0.5);transform:translateX(4px);}
+.choice-btn:disabled{cursor:default;}
+.choice-btn.correct{background:rgba(16,185,129,0.15);border-color:#10b981;color:#34d399;}
+.choice-btn.wrong{background:rgba(239,68,68,0.12);border-color:#ef4444;color:#f87171;}
+.choice-label{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);min-width:20px;}
+.ox-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ox-btn{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 16px;font-size:38px;cursor:pointer;transition:all 0.12s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;}
+.ox-btn span{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:0.1em;}
+.ox-btn:hover:not(:disabled){transform:scale(1.03);border-color:rgba(20,184,166,0.5);}
+.ox-btn:disabled{cursor:default;}
+.ox-btn.correct{background:rgba(16,185,129,0.15);border-color:#10b981;}
+.ox-btn.wrong{background:rgba(239,68,68,0.12);border-color:#ef4444;}
+.feedback-bar{margin-top:14px;padding:12px 16px;border-radius:6px;font-size:13px;font-weight:700;opacity:0;transition:opacity 0.2s;min-height:44px;}
+.feedback-bar.show{opacity:1;}
+.feedback-bar.ok{background:rgba(16,185,129,0.1);color:#34d399;border:1px solid rgba(16,185,129,0.28);}
+.feedback-bar.ng{background:rgba(239,68,68,0.08);color:#f87171;border:1px solid rgba(239,68,68,0.22);}
+.next-btn{margin-top:14px;width:100%;padding:12px;background:var(--teal);color:#fff;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:15px;border:none;border-radius:6px;cursor:pointer;transition:background 0.15s;display:none;}
+.next-btn.show{display:block;}
+.next-btn:hover{background:var(--teal2);}
+#screen-result{min-height:100vh;display:none;flex-direction:column;align-items:center;padding:40px 20px 60px;}
+#screen-result.active{display:flex;}
+.result-box{width:100%;max-width:520px;}
+.result-genre{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;margin-bottom:8px;text-align:center;}
+.result-score-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:28px;text-align:center;margin-bottom:20px;}
+.result-medal{font-size:48px;margin-bottom:8px;display:block;}
+.result-score{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--teal3);}
+.result-score-label{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.16em;color:var(--text3);margin-bottom:16px;text-transform:uppercase;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+.result-stat{background:var(--bg2);border-radius:6px;padding:12px 8px;text-align:center;}
+.result-stat-val{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:24px;color:var(--teal3);}
+.result-stat-val.green{color:#34d399;}
+.result-stat-val.gold{color:var(--amber3);}
+.result-stat-label{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.1em;color:var(--text3);margin-top:2px;}
+.result-actions{display:flex;gap:10px;margin-bottom:24px;}
+.result-btn{flex:1;padding:12px;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:14px;border-radius:6px;cursor:pointer;transition:all 0.15s;}
+.result-btn-primary{background:var(--teal);color:#fff;border:none;}
+.result-btn-primary:hover{background:var(--teal2);}
+.result-btn-secondary{background:none;color:var(--text2);border:1px solid var(--border);}
+.result-btn-secondary:hover{border-color:var(--teal2);color:var(--teal2);}
+.wrong-section{width:100%;max-width:520px;}
+.wrong-label{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.18em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.wrong-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:10px;}
+.wrong-item-num{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:0.14em;color:var(--text3);margin-bottom:6px;}
+.wrong-item-q{font-size:14px;line-height:1.6;color:var(--text);margin-bottom:10px;font-weight:700;}
+.wrong-item-ans{display:flex;align-items:flex-start;gap:8px;font-size:13px;}
+.wrong-item-ans-label{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--green);background:rgba(16,185,129,0.1);padding:2px 7px;border-radius:2px;white-space:nowrap;margin-top:1px;}
+.wrong-item-ans-text{color:#34d399;line-height:1.5;}
+.portal-back{display:block;text-align:center;margin-top:28px;font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--text3);text-decoration:none;padding:10px 20px;border:1px solid var(--border);border-radius:3px;transition:all 0.15s;}
+.portal-back:hover{border-color:var(--teal2);color:var(--teal2);}
+#screen-ranking{min-height:100vh;padding:40px 20px 60px;}
+.ranking-wrap{max-width:600px;margin:0 auto;}
+.ranking-top{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.ranking-title{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:22px;color:var(--amber3);flex:1;}
+.ranking-back{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);background:none;border:1px solid var(--border);border-radius:3px;padding:6px 14px;cursor:pointer;transition:all 0.15s;}
+.ranking-back:hover{border-color:var(--amber3);color:var(--amber3);}
+.ranking-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px;border-bottom:1px solid var(--border);}
+.ranking-tabs::-webkit-scrollbar{display:none;}
+.ranking-tab{flex-shrink:0;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:0.1em;padding:10px 12px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text3);cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.ranking-tab.active{color:var(--teal2);border-bottom-color:var(--teal2);}
+.ranking-list{display:flex;flex-direction:column;gap:6px;}
+.ranking-empty{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);text-align:center;padding:32px;letter-spacing:0.1em;}
+.ranking-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 16px;}
+.ranking-row.top1{border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.05);}
+.ranking-row.top2{border-color:rgba(200,200,200,0.25);}
+.ranking-row.top3{border-color:rgba(180,100,30,0.3);}
+.ranking-pos{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:18px;min-width:28px;color:var(--text3);}
+.ranking-pos.gold{color:#f59e0b;}.ranking-pos.silver{color:#9ca3af;}.ranking-pos.bronze{color:#b45309;}
+.ranking-name{flex:1;font-size:14px;font-weight:700;color:var(--text);}
+.ranking-score{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:20px;color:var(--teal3);}
+.ranking-date{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--text3);margin-left:6px;}
+.ranking-del{font-size:11px;color:var(--text3);background:none;border:none;cursor:pointer;padding:4px 8px;margin-top:12px;font-family:'Share Tech Mono',monospace;letter-spacing:0.08em;transition:color 0.15s;}
+.ranking-del:hover{color:#ef4444;}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg2);color:var(--teal3);font-family:'Share Tech Mono',monospace;font-size:12px;padding:10px 20px;border-radius:6px;border:1px solid var(--teal);z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.portal-fixed-btn{position:fixed;bottom:20px;left:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(1,14,24,0.92);color:var(--teal3);font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:0.08em;border-radius:4px;border:1px solid rgba(13,148,136,0.35);text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,0.5);transition:all 0.15s;white-space:nowrap;}
+.portal-fixed-btn:hover{background:rgba(1,14,24,0.98);border-color:rgba(20,184,166,0.7);transform:translateY(-1px);}
+@media(max-width:480px){.genres-grid{grid-template-columns:1fr 1fr;}.result-actions{flex-direction:column;}.portal-fixed-btn{bottom:14px;left:14px;padding:8px 14px;font-size:11px;}}
+</style>
+</head>
+<body>
+<div id="screen-top" class="screen active">
+  <div class="top-hero">
+    <div class="top-eyebrow">Tommy's Quiz Dojo</div>
+    <h1 class="top-title">沖縄旅行<span>クイズ</span>道場</h1>
+    <p class="top-sub">観光・グルメ・自然・文化・お土産・マリンまで旅立つ前に学ぼう！</p>
+    <div class="top-rule">📋 制限時間：<strong>120秒</strong> ／ 各ジャンル<strong>10問</strong>ランダム出題<br>✅ 正解 → <strong>+10点</strong> ＋ 時間+5秒<br>❌ 不正解 → 減点なし ＋ 時間−5秒のペナルティ<br>🏆 残り時間がそのままボーナス点に加算！<br>【4択】と【○×】がランダムにミックスされます</div>
+  </div>
+  <div class="genres-wrap">
+    <div class="genres-label">// ジャンルを選んでスタート</div>
+    <div class="genres-hint">👆 カードをクリックするとすぐに始められます</div>
+    <div class="genres-grid" id="genres-grid"></div>
+    <div class="ranking-btn-wrap"><button class="ranking-btn" onclick="showRanking()">🏆 スコアランキングを見る</button></div>
+  </div>
+</div>
+<div id="screen-intro" class="screen">
+  <div class="intro-box">
+    <span class="intro-icon" id="intro-icon"></span>
+    <div class="intro-name" id="intro-name"></div>
+    <div class="intro-desc" id="intro-desc"></div>
+    <div class="intro-rule">制限時間：<strong>120秒</strong> ／ 10問ランダム出題（4択＋○×ミックス）<br>✅ 正解 → <strong>+10点</strong> ＋ 時間+5秒<br>❌ 不正解 → 減点なし ＋ 時間−5秒<br>🏆 残り時間がそのままボーナス点に加算</div>
+    <div class="name-label">// Your Name（ランキングに表示）</div>
+    <input class="name-input" id="name-input" type="text" maxlength="20" placeholder="プレーヤー名（任意）">
+    <button class="start-btn" onclick="startGame()">スタート ▶</button>
+    <button class="back-link" onclick="showScreen('screen-top')">← 戻る</button>
+  </div>
+</div>
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-qnum" id="quiz-qnum">Q1 / 10</div>
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+    <div class="quiz-score" id="quiz-score">0 pt</div>
+    <div class="quiz-timer-wrap"><div class="quiz-timer" id="quiz-timer">120</div><div class="quiz-timer-label">秒</div></div>
+  </div>
+  <div class="quiz-body">
+    <div class="quiz-type-badge" id="quiz-type-badge">4択</div>
+    <div class="quiz-q" id="quiz-q"></div>
+    <div id="quiz-choices"></div>
+    <div class="feedback-bar" id="feedback-bar"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ →</button>
+  </div>
+</div>
+<div id="screen-result" class="screen">
+  <div class="result-box">
+    <div class="result-genre" id="result-genre"></div>
+    <div class="result-score-wrap">
+      <span class="result-medal" id="result-medal">🏆</span>
+      <div class="result-score" id="result-score">0</div>
+      <div class="result-score-label">TOTAL SCORE</div>
+      <div class="result-stats">
+        <div class="result-stat"><div class="result-stat-val green" id="result-correct">0</div><div class="result-stat-label">正解数</div></div>
+        <div class="result-stat"><div class="result-stat-val" id="result-wrong">0</div><div class="result-stat-label">不正解数</div></div>
+        <div class="result-stat"><div class="result-stat-val gold" id="result-bonus">+0</div><div class="result-stat-label">時間ボーナス</div></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="result-btn result-btn-primary" onclick="retryGame()">もう一度挑戦</button>
+      <button class="result-btn result-btn-secondary" onclick="showScreen('screen-top')">← トップへ</button>
+    </div>
+  </div>
+  <div class="wrong-section" id="wrong-section"></div>
+  <a class="portal-back" href="https://pecpec37-gift.github.io/portal/">← とみやんのゲームランド</a>
+</div>
+<div id="screen-ranking" class="screen">
+  <div class="ranking-wrap">
+    <div class="ranking-top"><div class="ranking-title">🏆 スコアランキング</div><button class="ranking-back" onclick="showScreen('screen-top')">← トップへ</button></div>
+    <div class="ranking-tabs" id="ranking-tabs"></div>
+    <div class="ranking-list" id="ranking-list"></div>
+    <div style="text-align:center;margin-top:16px;"><button class="ranking-del" onclick="deleteRanking()">🗑️ このジャンルの記録を削除</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<a class="portal-fixed-btn" href="https://pecpec37-gift.github.io/portal/">← とみやんのゲームランド</a>
+<script>
+const GENRES=[
+  {id:'sightseeing',icon:'🏖️',name:'観光・名所',    color:'#0284c7',desc:'首里城・美ら海・やんばる・離島など'},
+  {id:'gourmet',    icon:'🍜',name:'グルメ・食文化', color:'#d97706',desc:'沖縄そば・ゴーヤー・泡盛・郷土料理'},
+  {id:'nature',     icon:'🌺',name:'自然・動植物',   color:'#16a34a',desc:'ヤンバルクイナ・珊瑚礁・海の生き物'},
+  {id:'culture',    icon:'🎵',name:'文化・歴史',     color:'#dc2626',desc:'琉球王国・三線・エイサー・沖縄戦'},
+  {id:'souvenir',   icon:'🛍️',name:'お土産・買い物', color:'#9333ea',desc:'ちんすこう・琉球ガラス・泡盛・塩'},
+  {id:'marine',     icon:'🌊',name:'マリン・アクティビティ',color:'#0891b2',desc:'ダイビング・シュノーケリング・マンタ'},
+];
+const DB={
+sightseeing:[
+  {type:'4',q:'沖縄のシンボル的な城跡で世界遺産にも登録されている首里城はどの市にあるか？',c:['沖縄市','浦添市','宜野湾市','那覇市'],a:3},
+  {type:'ox',q:'美ら海水族館は沖縄本島北部にある。',a:true},
+  {type:'4',q:'沖縄本島北部にある、やんばるの森が有名な地域の総称はどれか？',c:['北谷（ちゃたん）','今帰仁（なきじん）','山原（やんばる）','本部（もとぶ）'],a:2},
+  {type:'ox',q:'首里城は2019年の火災で正殿などが焼失し、現在も復元工事が続いている。',a:true},
+  {type:'4',q:'沖縄本島の最北端にある岬はどれか？',c:['玉城岬','残波岬','辺戸岬','喜屋武岬'],a:2},
+  {type:'ox',q:'竹富島は石垣島から船で行ける離島で、赤瓦の街並みが有名だ。',a:true},
+  {type:'4',q:'「古宇利島」はどの島とつながる橋で本島から行けるか？',c:['屋我地島経由で古宇利大橋','本部半島から直接橋','那覇から高速船','石垣島経由'],a:0},
+  {type:'ox',q:'国際通りは那覇市にある沖縄を代表する観光・繁華街だ。',a:true},
+  {type:'4',q:'沖縄に現存する「グスク（城）」として世界遺産に登録されているのはいくつか？',c:['9か所（グスク関連遺跡群として）','3か所','15か所','5か所'],a:0},
+  {type:'ox',q:'波上宮（なみのうえぐう）は那覇市にある沖縄最古の神社の一つだ。',a:true},
+  {type:'4',q:'沖縄本島南部にある「ひめゆりの塔」は何の慰霊碑か？',c:['沖縄戦で犠牲になったひめゆり学徒隊の慰霊碑','戦没した兵士全般の慰霊碑','海軍の戦没者慰霊碑','空爆で犠牲になった民間人の慰霊碑'],a:0},
+  {type:'ox',q:'「守礼の門」は首里城公園内にある琉球王朝時代の門だ。',a:true},
+  {type:'4',q:'宮古島と伊良部島をつなぐ橋の名前はどれか？',c:['宮古大橋','古宇利大橋','海中道路','伊良部大橋'],a:3},
+  {type:'ox',q:'石垣島は沖縄県の中で最も面積が大きい島だ。',a:false},
+  {type:'4',q:'沖縄の「海中道路」はどの地域にある人気スポットか？',c:['名護市','糸満市','豊見城市','うるま市（与勝半島）'],a:3},
+  {type:'ox',q:'「万座毛（まんざもう）」は恩納村にある断崖絶壁の景勝地だ。',a:true},
+  {type:'4',q:'久米島の近くにある、水がエメラルドグリーンの不思議な湖「ハテの浜」はどんな場所か？',c:['サンゴ礁の上に形成された塩湖','久米島内陸にある淡水湖','久米島沖に浮かぶ砂州（砂だけの無人島）','人工的に造られた観光施設'],a:2},
+  {type:'ox',q:'沖縄県の県庁所在地は那覇市だ。',a:true},
+  {type:'4',q:'「今帰仁城跡」はどの地方にある世界遺産か？',c:['沖縄本島南部','宮古島','沖縄本島北部','石垣島'],a:2},
+  {type:'ox',q:'那覇空港から北部のやんばるエリアまで車で約2時間以上かかる。',a:true},
+  {type:'4',q:'「平和祈念公園」と「平和の礎（いしじ）」がある沖縄の地域はどこか？',c:['那覇市','浦添市','沖縄本島南部（糸満市）','沖縄市'],a:2},
+  {type:'ox',q:'「斎場御嶽（せーふぁうたき）」は南城市にある琉球王国最高の聖地だ。',a:true},
+  {type:'4',q:'与那国島はどんな特徴があるか？',c:['日本最大の離島','日本最西端の島','沖縄県最北端の島','日本最南端の島'],a:1},
+  {type:'ox',q:'沖縄美ら海水族館のジンベエザメの水槽は世界最大級と言われる。',a:true},
+  {type:'4',q:'「ブセナ海中公園」ではどんな体験ができるか？',c:['マリンスポーツの総合施設','海中展望塔からの海中観察・グラスボート','シュノーケリング専用施設','鍾乳洞探検'],a:1},
+  {type:'ox',q:'沖縄本島と那覇空港は現在モノレール（ゆいレール）でつながっている。',a:true},
+  {type:'4',q:'「玉泉洞」はどんな観光スポットか？',c:['伝統工芸の工房村','琉球王国の宮殿跡','珊瑚礁の海に浮かぶ無人島','沖縄本島最大規模の鍾乳洞'],a:3},
+  {type:'ox',q:'西表島（いりおもてじま）は石垣島の近くにある離島だ。',a:true},
+  {type:'4',q:'「残波岬」はどの市町村にあるか？',c:['嘉手納町','読谷村（よみたんそん）','恩納村','北谷町'],a:1},
+  {type:'ox',q:'沖縄本島には現在も米軍基地が存在する。',a:true},
+],
+gourmet:[
+  {type:'4',q:'沖縄の代表的な料理「ゴーヤーチャンプルー」に使われる食材として必ず入るのはどれか？',c:['ニンジン','豆腐','昆布','ジャガイモ'],a:1},
+  {type:'ox',q:'「沖縄そば」の麺はそば粉ではなく小麦粉で作られている。',a:true},
+  {type:'4',q:'「ラフテー」とは何か？',c:['タコの天ぷら','ゴーヤーの漬物','豚の角煮（泡盛や醤油で煮込んだもの）','海ぶどうの酢漬け'],a:2},
+  {type:'ox',q:'「海ぶどう」は沖縄の海藻で、プチプチとした食感が特徴だ。',a:true},
+  {type:'4',q:'「チャンプルー」とはどういう意味か？',c:['生食料理','混ぜこぜにしたもの（炒め料理の総称）','発酵食品','蒸し料理'],a:1},
+  {type:'ox',q:'沖縄のファストフード「A&W（エーアンドダブリュー）」はアメリカ発祥のチェーン店だ。',a:true},
+  {type:'4',q:'沖縄の郷土料理「ソーキそば」の「ソーキ」とは何か？',c:['魚の切り身','豚のスペアリブ（あばら肉）','豆腐','鶏肉'],a:1},
+  {type:'ox',q:'「島豆腐」は本土の豆腐より固くずっしりとした食感が特徴だ。',a:true},
+  {type:'4',q:'「タコライス」は沖縄発祥のどんな料理か？',c:['メキシコ料理のタコスをアレンジした鍋','タコスの具をご飯の上に乗せた料理','タコの炊き込みご飯','米軍基地のキャンプ料理'],a:1},
+  {type:'ox',q:'「オリオンビール」は沖縄を代表するビールブランドだ。',a:true},
+  {type:'4',q:'「泡盛（あわもり）」の原料は何か？',c:['さつまいも','タイ米（インディカ米）','麦','黒糖'],a:1},
+  {type:'ox',q:'「ミミガー」とは豚の耳を使った沖縄料理だ。',a:true},
+  {type:'4',q:'「サーターアンダギー」とはどんな食べ物か？',c:['さつまいもの和菓子','塩漬けの豚肉','沖縄の揚げドーナツ','海藻の天ぷら'],a:2},
+  {type:'ox',q:'「チャンプルー」の代表格であるゴーヤーチャンプルーのゴーヤーは苦味がある野菜だ。',a:true},
+  {type:'4',q:'沖縄の郷土料理「イナムドゥチ」に使われる主な食材はどれか？',c:['豚肉・豆腐・かまぼこなどが入ったお吸い物','豚足の煮つけ','ゴーヤーと豆腐の炒め物','海ぶどうと島豆腐のサラダ'],a:0},
+  {type:'ox',q:'「紅芋タルト」は沖縄の定番お土産菓子の一つだ。',a:true},
+  {type:'4',q:'「ポーク卵（ポークたまご）おにぎり」の「ポーク」とは何か？',c:['豚バラの照り焼き','ポークソーセージ','缶詰のランチョンミート（スパム系）','豚の薄切り肉'],a:2},
+  {type:'ox',q:'「ジューシー」とは沖縄の炊き込みご飯または雑炊のことだ。',a:true},
+  {type:'4',q:'「もずく」の沖縄での生産量は全国で何割程度を占めるか？',c:['全国の約9割以上','約3割','約5割','約7割'],a:0},
+  {type:'ox',q:'沖縄では「ヒラヤーチー」と呼ばれるお好み焼き風の料理がある。',a:true},
+  {type:'4',q:'「黒糖（黒砂糖）」の産地として沖縄離島が有名だが、どんな原料から作るか？',c:['ヤーコン','タロイモ','さつまいも','サトウキビ'],a:3},
+  {type:'ox',q:'「沖縄そば」は農林水産省の登録により正式に「そば」と認められている。',a:true},
+  {type:'4',q:'「宮古そば」と「八重山そば」の麺の形の主な違いはどれか？',c:['宮古は縮れ麺で八重山はストレート麺','宮古は太麺で八重山は細麺','宮古そばは細麺・八重山そばは平打ちが多い','どちらも同じで違いはない'],a:2},
+  {type:'ox',q:'「チューリップ」は沖縄でよく食べられる缶詰ランチョンミートのブランドだ。',a:true},
+  {type:'4',q:'沖縄の伝統的な豚料理「テビチ」とは何か？',c:['豚足の煮付け','豚耳の酢漬け','豚の角煮','豚バラ肉の炒め物'],a:0},
+  {type:'ox',q:'「シークワーサー」は沖縄を代表する柑橘類だ。',a:true},
+  {type:'4',q:'「ちんすこう」はどんなお菓子か？',c:['砂糖と黒糖の飴','ラードを使った沖縄の伝統焼き菓子','海藻を使った寒天ゼリー','さつまいもの蒸し菓子'],a:1},
+  {type:'ox',q:'「アグー豚」は沖縄在来種の豚で、柔らかな肉質で知られる。',a:true},
+  {type:'4',q:'「ブルーシール」とは沖縄の何の有名ブランドか？',c:['ビール','かき氷','アイスクリーム','泡盛'],a:2},
+  {type:'ox',q:'「島らっきょう」は沖縄でよく食べられる野菜で天ぷらや漬物にして食べる。',a:true},
+],
+nature:[
+  {type:'4',q:'沖縄の県の花は何か？',c:['デイゴ','フクギ','ハイビスカス','ブーゲンビリア'],a:0},
+  {type:'ox',q:'ジンベエザメは世界最大の魚類だ。',a:true},
+  {type:'4',q:'「ヤンバルクイナ」はどんな鳥か？',c:['渡り鳥で冬に沖縄に来る','沖縄北部（やんばる）にのみ生息する飛べない鳥','琉球王朝のシンボルとされた鳥','サンゴ礁に生息する海鳥'],a:1},
+  {type:'ox',q:'「マングローブ」の森は沖縄の干潟で見ることができる。',a:true},
+  {type:'4',q:'沖縄の海に生息し「海の毒蛇」とも呼ばれる危険な生き物はどれか？',c:['タコブネ','カラッパ','ウツボ','ハブクラゲ（ハブ海月）'],a:3},
+  {type:'ox',q:'沖縄の陸に生息する毒蛇「ハブ」は夜行性だ。',a:true},
+  {type:'4',q:'「イリオモテヤマネコ」が生息する西表島の特徴はどれか？',c:['島の大部分が亜熱帯の原生林に覆われている','高山植物が豊富な山岳地帯','砂だけの無人島に近い環境','沖縄で最も標高が高い島'],a:0},
+  {type:'ox',q:'沖縄では冬でも雪が降ることはほとんどない。',a:true},
+  {type:'4',q:'「サンゴ礁」の色がついている理由（白化以外の通常時）はどれか？',c:['サンゴと共生する褐虫藻という藻類による色','サンゴ自身の色素','砂地の色','海の光の反射'],a:0},
+  {type:'ox',q:'「ジュゴン」は沖縄近海に生息する絶滅危惧種だ。',a:true},
+  {type:'4',q:'沖縄の「フクギ並木」は何のために植えられた木か？',c:['防風・防潮の屋敷林として','食用のための果樹として','染料を取るため','観光用として近代に植えられた'],a:0},
+  {type:'ox',q:'「沖縄美ら海水族館」には世界最大級のサメ「ジンベエザメ」が展示されている。',a:true},
+  {type:'4',q:'沖縄の県の魚「タカサゴ（グルクン）」の特徴はどれか？',c:['沖縄最大の淡水魚','青と黄色の縞模様の美しい魚','透明な体の珍しい魚','全身真っ赤な深海魚'],a:1},
+  {type:'ox',q:'沖縄にはハブと呼ばれる毒蛇が複数種類生息している。',a:true},
+  {type:'4',q:'「シュノーケリングで見られる熱帯魚」として最も一般的なのはどれか？',c:['ウミガメ','クマノミ（カクレクマノミ含む）','ジンベエザメ','マンタ'],a:1},
+  {type:'ox',q:'「ホタル」の観察も沖縄北部のやんばる地域で楽しめる。',a:true},
+  {type:'4',q:'「宮古島」の海の特徴として有名なのはどれか？',c:['エメラルドグリーンの透明度の高い海','海草（アマモ）の群落','日本最大のサンゴ礁地帯','深海魚が見られる深い海'],a:0},
+  {type:'ox',q:'「デイゴ」の花は沖縄では春に咲き、赤い花が特徴だ。',a:true},
+  {type:'4',q:'沖縄に生息する「ヤドカリ」の中で観光客に人気の巨大な種類はどれか？',c:['ヤシガニ（正確にはヤドカリの仲間）','クリイロヤドカリ','ツメナシヤドカリ','オカヤドカリ（天然記念物）'],a:3},
+  {type:'ox',q:'「ウミガメ」は沖縄の海岸に産卵のために上陸することがある。',a:true},
+  {type:'4',q:'沖縄の梅雨の時期として一般的なのはどれか？',c:['9月〜10月頃','7月〜8月頃','3月〜4月頃','5月〜6月頃'],a:3},
+  {type:'ox',q:'「ガジュマル」は沖縄でよく見られる気根を持つ独特の樹木だ。',a:true},
+  {type:'4',q:'「珊瑚礁の白化現象」の主な原因はどれか？',c:['漁業による採取','海水温の上昇（地球温暖化）','台風による物理的破壊','海の汚染のみ'],a:1},
+  {type:'ox',q:'「マンタ（オニイトマキエイ）」は石垣島の宮古島などで見られる人気のダイビングスポットがある。',a:true},
+  {type:'4',q:'「パイナップル」は沖縄でも栽培されているが、沖縄のパイナップルの特徴はどれか？',c:['缶詰専用の品種のみ','全て沖縄原産の品種','国産品として希少で甘みが強いものが多い','輸入品より酸っぱい'],a:2},
+],
+culture:[
+  {type:'4',q:'「琉球王国」はいつ日本に併合されたか？',c:['1603年（江戸幕府成立時）','1879年（琉球処分）','1868年（明治維新時）','1945年（第二次世界大戦後）'],a:1},
+  {type:'ox',q:'「エイサー」は沖縄の伝統的な盆踊りだ。',a:true},
+  {type:'4',q:'沖縄の伝統的な織物「琉球絣（かすり）」の特徴はどれか？',c:['黒と白の2色だけで織られる','竹を使った珍しい織り方','金糸・銀糸を多用する豪華な織物','絣技法を使った独特の幾何学模様'],a:3},
+  {type:'ox',q:'「三線（さんしん）」は沖縄・奄美の伝統的な3弦の弦楽器だ。',a:true},
+  {type:'4',q:'「沖縄戦」が終結したとされる日として沖縄で「慰霊の日」に定められているのはいつか？',c:['6月23日','8月15日','3月10日','9月2日'],a:0},
+  {type:'ox',q:'「紅型（びんがた）」は沖縄の伝統的な染め物で鮮やかな色彩が特徴だ。',a:true},
+  {type:'4',q:'「シーサー」とはどんな存在か？',c:['航海安全の守り神のみ','魔除け・守護のための獅子の像','雨を呼ぶ精霊','沖縄の神様の化身'],a:1},
+  {type:'ox',q:'沖縄の旧暦行事「旧盆」は旧暦の7月13日〜15日に行われる。',a:true},
+  {type:'4',q:'「ハーリー（爬龍船）」とはどんなイベントか？',c:['ドラゴンボートレース（航海安全祈願の伝統行事）','旧盆の精霊流し','海の花火大会','伝統的な舞踊の奉納'],a:0},
+  {type:'ox',q:'「首里城」は琉球王国の政治・文化の中心だった。',a:true},
+  {type:'4',q:'「琉球ガラス」の特徴はどれか？',c:['砂だけで作られる100%沖縄産素材','中国から伝来した技法で作られる陶器風のガラス','古来からの伝統技法で作られる透明なガラス','米軍のガラス瓶を再利用した色鮮やかなガラス工芸'],a:3},
+  {type:'ox',q:'「やちむん（焼き物）」は沖縄の伝統的な陶器の総称だ。',a:true},
+  {type:'4',q:'「うちなーぐち」とは何か？',c:['沖縄の方言（沖縄語）','沖縄の伝統料理の総称','沖縄の踊りの一種','琉球王国の公用語の文書名'],a:0},
+  {type:'ox',q:'沖縄の「旧盆」ではエイサーの踊りが各地区で行われる。',a:true},
+  {type:'4',q:'「組踊（くみおどり）」はどんな伝統芸能か？',c:['沖縄の農村で行われる豊作祈願の踊り','王族だけに許されたダンス','歌・踊り・セリフで構成される琉球王国の伝統的な舞台芸術（ユネスコ無形文化遺産）','漁師たちが海安全を祈る踊り'],a:2},
+  {type:'ox',q:'「壺屋焼き（つぼやき）」は那覇市壺屋地区を中心に発展した沖縄の陶芸だ。',a:true},
+  {type:'4',q:'沖縄が「日本に復帰」したのはいつか？',c:['1952年4月28日','1972年5月15日','1968年11月21日','1945年9月2日'],a:1},
+  {type:'ox',q:'「平和の礎（いしじ）」には国籍を問わず沖縄戦で亡くなった全ての人の名前が刻まれている。',a:true},
+  {type:'4',q:'琉球王国が独自の外交・貿易で栄えた活動を何というか？',c:['朝貢貿易のみ','倭寇貿易','南蛮貿易','大交易時代（中継貿易）'],a:3},
+  {type:'ox',q:'沖縄の「フェーヌシマ」と呼ばれる勝負で有名なのは綱引きだ。',a:true},
+  {type:'4',q:'「泡盛」の製造に欠かせない麹はどれか？',c:['黒麹（くろこうじ）','白麹','赤麹','黄麹'],a:0},
+  {type:'ox',q:'「琉球舞踊」はユネスコの無形文化遺産に登録されている。',a:true},
+  {type:'4',q:'沖縄の伝統的な家屋の特徴として正しいのはどれか？',c:['高床式で湿気対策をした造り','地下に収納スペースがある造り','雪に耐えるための急勾配の屋根','石垣や赤瓦・フクギ並木で台風対策をした造り'],a:3},
+  {type:'ox',q:'「那覇大綱挽（なはおおつなひき）」はギネスブックにも認定された伝統行事だ。',a:true},
+  {type:'4',q:'沖縄の方言で「なんくるないさ」の意味として最も近いのはどれか？',c:['ありがとう','なんとかなるさ（くよくよしない楽観的な言葉）','いただきます','はじめまして'],a:1},
+],
+souvenir:[
+  {type:'4',q:'沖縄のお土産として最も有名なお菓子はどれか？',c:['黒糖飴','さーたーあんだぎー','紅芋タルト','ちんすこう'],a:2},
+  {type:'ox',q:'「紅型（びんがた）」の布を使ったお土産品は沖縄の伝統工芸だ。',a:true},
+  {type:'4',q:'「シーサー」のお土産で一般的に「口を開けている」シーサーと「口を閉じている」シーサーを対で飾る意味はどれか？',c:['オスとメスのペア','大きいほうが外、小さいほうが内に置く','特に決まった意味はない','開口は幸福を呼び込み、閉口は災いを閉じ込める'],a:3},
+  {type:'ox',q:'「琉球ガラス」は色鮮やかで沖縄を代表するガラス工芸品だ。',a:true},
+  {type:'4',q:'沖縄のお土産「泡盛」の古酒は何年以上熟成させたものか？',c:['1年以上','3年以上','10年以上','5年以上'],a:1},
+  {type:'ox',q:'「やちむん（焼き物）」は壺屋通りなどで購入できる。',a:true},
+  {type:'4',q:'「塩」もお土産として人気だが、宮古島の有名な塩の種類はどれか？',c:['青い海の塩','雪塩（ゆきしお）','島の天塩','珊瑚の塩'],a:1},
+  {type:'ox',q:'「三線（さんしん）」はお土産として購入することもできる。',a:true},
+  {type:'4',q:'「コーレーグース」とは何か？',c:['黒糖と泡盛を混ぜたリキュール','沖縄の辛い味噌','島唐辛子（鷹の爪）を泡盛に漬けた調味料','シークワーサーの果汁'],a:2},
+  {type:'ox',q:'「紅芋タルト」はナンポー通商（御菓子御殿など）が有名なお土産だ。',a:true},
+  {type:'4',q:'「泡盛」のお土産を選ぶときのポイントとして「古酒（クースー）」はどういうものか？',c:['3年以上熟成させた泡盛で、まろやかな風味が特徴','1年未満の新酒で飲みやすい','果物を漬け込んだ泡盛','甘みを加えた泡盛カクテル'],a:0},
+  {type:'ox',q:'「シークワーサー」を使ったジュースやポン酢はお土産として人気だ。',a:true},
+  {type:'4',q:'「琉球漆器」の特徴はどれか？',c:['陶器と組み合わせた珍しい技法','金箔を多用した豪華な漆器','木目を活かした透明感のある仕上げ','朱色・黒を基調にした鮮やかな漆塗りの工芸品'],a:3},
+  {type:'ox',q:'「ちんすこう」には様々な味（プレーン・黒糖・紅芋など）がある。',a:true},
+  {type:'4',q:'「沖縄黒糖」の産地として特に有名な離島はどれか？',c:['沖縄本島のみ','久米島・渡名喜島','石垣島・宮古島','波照間島・多良間島など'],a:3},
+  {type:'ox',q:'「もずく」は沖縄のお土産として三杯酢和えなどに加工されて販売されている。',a:true},
+  {type:'4',q:'「カチャーシー」とはどんなものか？',c:['沖縄のお菓子の一種','伝統的な布製のバッグ','海産物の加工品','沖縄の即興的な踊り（お祝いの場で踊る）'],a:3},
+  {type:'ox',q:'「オリオンビール」はお土産として缶や瓶で販売されている。',a:true},
+  {type:'4',q:'「海ぶどう」は沖縄のお土産として持ち帰る場合どんな注意が必要か？',c:['必ず冷凍で持ち帰る','生鮮品なので空輸できない','冷蔵・冷凍保存が不要だが直射日光・冷やしすぎに注意','水分を含まないよう乾燥させて持ち帰る'],a:2},
+  {type:'ox',q:'「アグー豚」を使ったソーセージやハムもお土産として人気だ。',a:true},
+  {type:'4',q:'「やちむん通り（壺屋通り）」は那覇市のどのエリアにあるか？',c:['新都心エリア','国際通り近くの壺屋地区','那覇空港近く','首里城の近く'],a:1},
+  {type:'ox',q:'「泡盛の一升瓶」は空港の手荷物検査で液体制限の対象になる。',a:true},
+  {type:'4',q:'沖縄のお土産として「マンゴー」が人気だが、主な産地はどこか？',c:['宮古島・石垣島・沖縄本島など','主に輸入品','沖縄北部のやんばるのみ','久米島のみ'],a:0},
+  {type:'ox',q:'「ブルーシール」のアイスクリームには沖縄限定フレーバーがある。',a:true},
+  {type:'4',q:'「サンゴのアクセサリー」はお土産として売られているが、近年どのような規制があるか？',c:['全ての珊瑚製品が禁止','海外産サンゴのみ規制','天然サンゴの採取・販売は規制されており、養殖・砕石サンゴ使用が推奨','輸出のみ禁止でお土産は問題なし'],a:2},
+],
+marine:[
+  {type:'4',q:'「ダイビング」でCカード（ライセンス）の入門レベルはどれか？',c:['アドバンスドダイバー','レスキューダイバー','オープンウォーターダイバー','スポーツダイバー'],a:2},
+  {type:'ox',q:'「シュノーケリング」はダイビングのライセンスなしで体験できる。',a:true},
+  {type:'4',q:'「マンタ（オニイトマキエイ）」のダイビングスポットとして最も有名な沖縄の場所はどれか？',c:['本部半島沖','石垣島・宮古島のマンタスクランブル','美ら海水族館','那覇近海'],a:1},
+  {type:'ox',q:'沖縄の海でウミガメに出会える確率は本土の海より高い。',a:true},
+  {type:'4',q:'「体験ダイビング」と「ファンダイビング」の主な違いはどれか？',c:['体験は子どもだけ、ファンは大人向け','体験はライセンス不要でインストラクター同行、ファンはライセンス必要','体験は浅い海のみ、ファンは深い海も可','体験は1回のみ可能、ファンは何回でもOK'],a:1},
+  {type:'ox',q:'「SUP（スタンドアップパドルボード）」は沖縄でも人気のマリンアクティビティだ。',a:true},
+  {type:'4',q:'「グラスボート」とはどんなアクティビティか？',c:['水面を高速で走るスピードボート','珊瑚礁の上を手漕ぎするカヤック','水中に潜れる小型潜水艇','船底がガラスになっており海中を見ながら乗れるボート'],a:3},
+  {type:'ox',q:'沖縄の海では台風シーズン（夏〜秋）にマリンアクティビティが中止になることがある。',a:true},
+  {type:'4',q:'「青の洞窟」シュノーケリング・ダイビングスポットとして有名な沖縄の場所はどこか？',c:['喜屋武岬','残波岬','辺戸岬','真栄田岬（恩納村）'],a:3},
+  {type:'ox',q:'「シュノーケリング」では必ずライフジャケット着用が推奨される。',a:true},
+  {type:'4',q:'「ホエールウォッチング」は沖縄周辺でどの季節に楽しめるか？',c:['秋（10月〜11月）','夏（7月〜8月）','冬（1月〜3月頃）','春（4月〜5月）'],a:2},
+  {type:'ox',q:'「シーカヤック」は沖縄のマングローブ林の中を進むツアーが人気だ。',a:true},
+  {type:'4',q:'「パラセーリング」とはどんなアクティビティか？',c:['水面を滑走するウォータースキー','海上に浮かぶ巨大なボールの中で転がる','バナナボートに乗って波を楽しむ','ボートに引っ張られてパラシュートで空を飛ぶ体験'],a:3},
+  {type:'ox',q:'「ダイビング」は水中で耳抜きが必要な場面がある。',a:true},
+  {type:'4',q:'「ジェットスキー」で沖縄の海を楽しむ場合の一般的な注意点はどれか？',c:['免許または同乗者が必要（種類による）','沖縄では禁止されている','完全無免許でも乗れる','18歳以上なら誰でも単独で乗れる'],a:0},
+  {type:'ox',q:'「エコツーリズム」の考え方に基づいたマリンツアーが沖縄でも増えている。',a:true},
+  {type:'4',q:'「ナイトダイビング」の特徴はどれか？',c:['危険なので沖縄では禁止','月明かりの下で泳ぐ体験','夜の海で昼間とは違う生き物を観察できる','ライトなしで泳ぐ特別なダイビング'],a:2},
+  {type:'ox',q:'「バナナボート」は複数人でインフレータブルボートに乗ってボートに引っ張られるアクティビティだ。',a:true},
+  {type:'4',q:'「宮古島」のダイビングスポットとして特に有名なのはどれか？',c:['通り池（伊良部島）','青の洞窟','万座ビーチ','真栄田岬'],a:0},
+  {type:'ox',q:'シュノーケリングの際、サンゴを足で踏んだり触ったりしてはいけない。',a:true},
+  {type:'4',q:'「ウミガメ」のシュノーケリング・ダイビングスポットとして有名な那覇近郊の島はどれか？',c:['久米島','慶良間諸島（ケラマ）','宮古島','石垣島'],a:1},
+  {type:'ox',q:'「慶良間諸島」は那覇から日帰りでアクセスできる離島だ。',a:true},
+  {type:'4',q:'「サンゴの植え付け体験」はどんなアクティビティか？',c:['サンゴの模型を海に沈める体験','サンゴを採取して標本を作るワークショップ','サンゴ礁でのフォト撮影体験','サンゴの白化・破壊を防ぐためのサンゴ移植・育成を体験するエコ活動'],a:3},
+  {type:'ox',q:'「ダイビングのバディシステム」とは、2人以上でペアを組んで潜ることを指す。',a:true},
+  {type:'4',q:'沖縄のマリンアクティビティで「流れ（潮流）が強い日」の対処として正しいのはどれか？',c:['ツアー会社の指示に従いアクティビティを変更・中止','特に問題なく通常通り行う','流れが強い方が魚が多く見える','自己判断で強行する'],a:0},
+],
+};
+let currentGenre=null,questions=[],qIndex=0,score=0,correctCount=0,wrongCount=0;
+let timeLeft=120,timer=null,answered=false,wrongAnswers=[],playerName='';
+let currentRankingGenre=null;
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function showToast(msg,d=2500){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d);}
+function buildGenreCards(){
+  const grid=document.getElementById('genres-grid');
+  grid.innerHTML=GENRES.map(g=>`<div class="genre-card" onclick="selectGenre('${g.id}')"><div class="genre-accent" style="background:${g.color};"></div><span class="genre-icon">${g.icon}</span><div class="genre-name">${g.name}</div><div class="genre-desc">${g.desc}</div><div class="genre-count">全${DB[g.id].length}問収録 ／ 10問ランダム出題</div><span class="genre-start">▶ START</span></div>`).join('');
+}
+function selectGenre(id){
+  currentGenre=GENRES.find(g=>g.id===id);
+  document.getElementById('intro-icon').textContent=currentGenre.icon;
+  document.getElementById('intro-name').textContent=currentGenre.name;
+  document.getElementById('intro-desc').textContent=currentGenre.desc;
+  if(window.TomyStamp){const saved=TomyStamp.getPlayer();const inp=document.getElementById('name-input');if(saved&&!inp.value)inp.value=saved;}
+  showScreen('screen-intro');
+}
+function startGame(){
+  playerName=document.getElementById('name-input').value.trim()||'ゲスト';
+  if(window.TomyStamp&&playerName!=='ゲスト')TomyStamp.setPlayer(playerName);
+  questions=shuffle(DB[currentGenre.id]).slice(0,10);
+  qIndex=0;score=0;correctCount=0;wrongCount=0;wrongAnswers=[];
+  showScreen('screen-quiz');showQuestion();startTimer();
+}
+function retryGame(){showScreen('screen-intro');}
+function startTimer(){clearInterval(timer);timeLeft=120;updateTimerDisplay();timer=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=0){clearInterval(timer);endGame();}},1000);}
+function updateTimerDisplay(){const el=document.getElementById('quiz-timer');el.textContent=timeLeft;el.className='quiz-timer'+(timeLeft<=10?' danger':'');}
+function showQuestion(){
+  const q=questions[qIndex];answered=false;
+  document.getElementById('quiz-qnum').textContent=`Q${qIndex+1} / 10`;
+  document.getElementById('quiz-progress-fill').style.width=`${(qIndex/10)*100}%`;
+  document.getElementById('quiz-score').textContent=`${score} pt`;
+  document.getElementById('feedback-bar').className='feedback-bar';
+  document.getElementById('feedback-bar').textContent='';
+  document.getElementById('next-btn').className='next-btn';
+  if(q.type==='4'){
+    document.getElementById('quiz-type-badge').textContent='4択';
+    document.getElementById('quiz-type-badge').className='quiz-type-badge type-4';
+    document.getElementById('quiz-q').textContent=q.q;
+    const lb=['A','B','C','D'];
+    document.getElementById('quiz-choices').innerHTML=q.c.map((c,i)=>`<button class="choice-btn" onclick="answer4(${i})"><span class="choice-label">${lb[i]}</span>${c}</button>`).join('');
+  }else{
+    document.getElementById('quiz-type-badge').textContent='○×';
+    document.getElementById('quiz-type-badge').className='quiz-type-badge type-ox';
+    document.getElementById('quiz-q').textContent=q.q;
+    document.getElementById('quiz-choices').innerHTML=`<div class="ox-choices"><button class="ox-btn" onclick="answerOX(true)">⭕<span>正しい</span></button><button class="ox-btn" onclick="answerOX(false)">❌<span>誤り</span></button></div>`;
+  }
+}
+function answer4(idx){if(answered)return;answered=true;const q=questions[qIndex];const btns=document.querySelectorAll('.choice-btn');btns.forEach(b=>b.disabled=true);btns[q.a].classList.add('correct');if(idx!==q.a)btns[idx].classList.add('wrong');processAnswer(idx===q.a,q.c[q.a],q.q);}
+function answerOX(val){if(answered)return;answered=true;const q=questions[qIndex];const btns=document.querySelectorAll('.ox-btn');btns.forEach(b=>b.disabled=true);btns[q.a?0:1].classList.add('correct');if(val!==q.a)btns[val?0:1].classList.add('wrong');processAnswer(val===q.a,q.a?'○（正しい）':'×（誤り）',q.q);}
+function processAnswer(isCorrect,correctAns,qText){
+  const fb=document.getElementById('feedback-bar');
+  if(isCorrect){score+=10;correctCount++;timeLeft=Math.min(timeLeft+5,999);fb.textContent='✅ 正解！ ＋5秒';fb.className='feedback-bar ok show';}
+  else{wrongCount++;timeLeft=Math.max(timeLeft-5,0);fb.textContent=`❌ 正解は「${correctAns}」（−5秒）`;fb.className='feedback-bar ng show';wrongAnswers.push({q:qText,a:correctAns});}
+  updateTimerDisplay();document.getElementById('next-btn').className='next-btn show';
+}
+function nextQuestion(){qIndex++;if(qIndex>=10){clearInterval(timer);endGame();}else{showQuestion();}}
+function endGame(){
+  clearInterval(timer);
+  const bonus=Math.max(timeLeft,0),total=score+bonus;
+  const medal=correctCount>=9?'🥇':correctCount>=7?'🥈':correctCount>=5?'🥉':'😅';
+  document.getElementById('result-genre').textContent=currentGenre.icon+' '+currentGenre.name;
+  document.getElementById('result-score').textContent=total;
+  document.getElementById('result-medal').textContent=medal;
+  document.getElementById('result-correct').textContent=correctCount;
+  document.getElementById('result-wrong').textContent=wrongCount;
+  document.getElementById('result-bonus').textContent='+'+bonus;
+  const ws=document.getElementById('wrong-section');
+  if(wrongAnswers.length>0){ws.innerHTML=`<div class="wrong-label">// ❌ 間違えた問題（${wrongAnswers.length}問）</div>`+wrongAnswers.map((w,i)=>`<div class="wrong-item"><div class="wrong-item-num">問${i+1}</div><div class="wrong-item-q">${w.q}</div><div class="wrong-item-ans"><span class="wrong-item-ans-label">正解</span><span class="wrong-item-ans-text">${w.a}</span></div></div>`).join('');}
+  else{ws.innerHTML='<div style="text-align:center;padding:20px;font-family:\'Share Tech Mono\',monospace;font-size:12px;color:var(--teal3);">🎉 全問正解！</div>';}
+  saveRanking(currentGenre.id,playerName,total,correctCount);
+  if(window.TomyStamp&&playerName!=='ゲスト'){TomyStamp.send('okinawa-quiz',currentGenre.name,correctCount).then(r=>{if(r.ok)showToast('⭐ スタンプ獲得！ランキングに反映されます');});}
+  showScreen('screen-result');
+}
+const LS_KEY='okinawa_quiz_ranking';
+function saveRanking(gId,name,sc,correct){const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');if(!data[gId])data[gId]=[];data[gId].push({name,score:sc,correct,date:new Date().toLocaleDateString('ja-JP')});data[gId].sort((a,b)=>b.score-a.score);data[gId]=data[gId].slice(0,20);localStorage.setItem(LS_KEY,JSON.stringify(data));}
+function showRanking(){const tabs=document.getElementById('ranking-tabs');tabs.innerHTML=GENRES.map(g=>`<button class="ranking-tab" onclick="switchRankingTab('${g.id}',this)">${g.icon} ${g.name}</button>`).join('');showScreen('screen-ranking');switchRankingTab(GENRES[0].id,tabs.querySelector('.ranking-tab'));}
+function switchRankingTab(id,btn){document.querySelectorAll('.ranking-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');currentRankingGenre=id;renderRanking(id);}
+function renderRanking(id){const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');const rows=data[id]||[];const list=document.getElementById('ranking-list');if(!rows.length){list.innerHTML='<div class="ranking-empty">// まだ記録がありません</div>';return;}list.innerHTML=rows.map((r,i)=>{const pos=i+1,pc=pos===1?'gold':pos===2?'silver':pos===3?'bronze':'';const rc=pos===1?'top1':pos===2?'top2':pos===3?'top3':'';return `<div class="ranking-row ${rc}"><span class="ranking-pos ${pc}">${pos}</span><span class="ranking-name">${r.name}</span><span style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text3);">${r.correct}/10</span><span class="ranking-score">${r.score}</span><span class="ranking-date">${r.date}</span></div>`;}).join('');}
+function deleteRanking(){if(!currentRankingGenre)return;if(!confirm(`「${GENRES.find(g=>g.id===currentRankingGenre)?.name}」の記録を削除しますか？`))return;const data=JSON.parse(localStorage.getItem(LS_KEY)||'{}');delete data[currentRankingGenre];localStorage.setItem(LS_KEY,JSON.stringify(data));renderRanking(currentRankingGenre);}
+buildGenreCards();
+</script>
+</body>
+</html>
